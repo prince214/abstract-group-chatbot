@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abstract Group — dev host page</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f2f3f7;
+        color: #1f2430;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 64px 24px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      p {
+        line-height: 1.6;
+        color: #4a4f5c;
+      }
+      code {
+        background: #eaeaf2;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Dev host page</h1>
+      <p>
+        This page stands in for a real customer website. It only knows about the
+        widget through the single <code>&lt;script&gt;</code> tag below — exactly
+        how it will be embedded in production once <code>npm run build</code>
+        produces <code>dist/widget.js</code>.
+      </p>
+      <p>
+        Open the chat bubble in the bottom-right corner to try it against the
+        local API (make sure <code>uvicorn main:app</code> is running in
+        <code>rag-collab/</code> on <code>http://localhost:8000</code>).
+      </p>
+      <p>
+        <code>data-mode="hybrid"</code> below shows both text chat and the mic
+        icon — click the mic to start a live voice call (requires
+        <code>OPENAI_API_KEY</code> set in <code>rag-collab/.env</code>).
+      </p>
+    </main>
+
+    <!--
+      In production this becomes:
+      <script src="https://cdn.example.com/widget.js" data-api-url="..." ...></script>
+
+      In dev, Vite serves this as a module, so we give it an id our
+      bootstrap.ts fallback can find (document.currentScript is null for
+      module scripts).
+    -->
+    <script
+      id="rag-chat-widget-loader"
+      type="module"
+      src="/src/bootstrap.ts"
+      data-api-url="http://localhost:8000"
+      data-position="bottom-right"
+      data-primary-color="#4f46e5"
+      data-title="Abstract Group"
+      data-greeting="Hi! Ask me anything about Abstract Group."
+      data-mode="hybrid"
+    ></script>
+  </body>
+</html>
